@@ -4,6 +4,16 @@ Construyo herramientas de agente y código de rendimiento: harness de agentes, k
 empaquetado que hace que eso funcione fuera de macOS. Me interesa el punto donde el software deja de ser una
 demo y pasa a ejecutarse en una máquina real, con dependencias reales.
 
+## En qué estoy trabajando ahora
+
+- **DeepSeek Harness para Linux**: la AppImage `linux-x64` (~417 MB) ya arranca la GUI y abre una sesión de
+  agente; estoy cerrando el empaquetado reproducible y la conversación con el upstream para que el target
+  de Linux deje de ser un fork.
+- **Portabilidad de apps de escritorio**: un segundo port valida que el mismo proceso —vendor de CLIs por
+  plataforma, target de Rust y bundling AppImage/deb/rpm— se repite sin parches ad hoc.
+- **MSE-Optimized**: convertir los scripts de investigación en tests con fixtures y correr el primer
+  walk-forward con costes explícitos.
+
 ## Áreas de interés
 
 - **Agentes y harness**: plugins, sesiones durables, herramientas de shell, integración con modelos.
@@ -35,6 +45,31 @@ demo y pasa a ejecutarse en una máquina real, con dependencias reales.
   que el proyecto acepta (en DeepSeek Harness, Discussions, no PRs).
 - **Sin promesas que el código no sostiene.** Nada de resultados inventados: si una cifra aparece en un
   README, viene de un log o de un benchmark que se puede repetir.
+
+## Soporte para empresas
+
+¿Necesitas desplegar alguna de estas herramientas en tu infraestructura Linux? Ofrezco consultoría de
+portabilidad y empaquetado a medida: un target Linux para apps que solo publican macOS/Windows, AppImage/deb/rpm
+reproducibles, y vendorizado de CLIs por plataforma.
+
+- Alcance típico: un target Linux funcional, build reproducible, smoke test y documentación, en una rama
+  que puedas mergear o retirar.
+- Trabajo sobre forks con licencia compatible: MIT/Apache-2.0 sí; GPL/AGPL solo si el resultado también se
+  publica bajo esa licencia.
+- Contacto: `vexhive@tuta.io` con el repo y la plataforma de destino.
+
+## Licencias
+
+| Proyecto | Licencia |
+|---|---|
+| deepseek-harness-linux | MIT, heredada del upstream; los cambios del fork también MIT |
+| constant-hunter | Licencia de portafolio — uso restringido, **no** es software libre |
+| MSE-Optimized | GPL-3.0 |
+| aa-invariants | MIT |
+| bambua | AGPL-3.0 (fork de Cryo, con atribución) |
+| nova-grid | MIT |
+
+Los forks respetan la licencia del upstream; no se relicencia código de terceros.
 
 ## Contacto
 
